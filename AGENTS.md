@@ -30,6 +30,10 @@ models) or a paid one (Claude, ChatGPT) — reads this first and follows it.
   (`local/…`); Chris reviews and merges.
 - **Talk to Chris in English and plain language.** He is a filmmaker doing
   research, not a programmer.
+- **When unsure, ask Chris instead of guessing.**
+- **Copy documents that must stay unchanged with `cp`; never retype them.**
+- **Never delete files.**
+- **No web access unless Chris allows it for that task.**
 - **Keep `STATUS.md` current at the end of each job.**
 
 ## Language

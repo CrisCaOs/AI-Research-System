@@ -19,9 +19,10 @@ run the system from this repo.
 | **cine-ia-doctorado** | the thesis: its content, following the project template |
 | **Claude-Film-Studio** | the filmmaking system, unchanged by the rebuild |
 
-The old repos (`caos-ai-orchestrator`, `caos-ai-workstation`,
-`phd-ai-cinema-system`, `dream-hotel`) are archived as they are; nothing is
-deleted from GitHub.
+The old repos (`caos-ai-workstation`, `phd-ai-cinema-system`, `dream-hotel`)
+are archived as they are; nothing is deleted from GitHub.
+`caos-ai-orchestrator` is not archived yet: its code moves into this repo, and
+it is archived at the end of part 3f.
 
 ## Where to start
 

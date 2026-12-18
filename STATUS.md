@@ -1,7 +1,7 @@
 # Status
 
 Where the rebuild stands. Short. Kept current at the end of every job.
-Last update: 2026-12-18 — part 3b (OpenCode, Qwen 3.8 27B).
+Last update: 2026-12-18 — part 3b fixes (OpenCode, Qwen4-35B-A3B-UD-IQ4_XS).
 
 ## Done
 
@@ -12,10 +12,15 @@ Last update: 2026-12-18 — part 3b (OpenCode, Qwen 3.8 27B).
 - **Step 2** (2026-12-17) — Zotero highlight test through Zotero's local
   connection: text, comment, printed page, link. Done on the Mac; the Windows
   check happens in part 3g.
+- **Part 3b** (2026-12-18, merged by Chris) — the skeleton and core documents
+  of this repo.
+- **OpenCode set-up for this repo** (2026-12-18): research-agent has its own
+  clone, read-only GitHub access, no web, cannot push; Chris fetches its
+  branches with the remote named `agent`.
 
-## In progress
-
-- **Part 3b** — the skeleton and core documents of this repo. (this branch)
+Notes: step 4 (the local-AI handoff test) is no longer a separate step — the
+rebuild itself is done by OpenCode with local models, so it is the test.
+`_incoming/` is removed once part 3c no longer needs it.
 
 ## Next — the parts of step 3, each working on its own
 
