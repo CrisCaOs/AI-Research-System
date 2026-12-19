@@ -1,7 +1,7 @@
 # Status
 
 Where the rebuild stands. Short. Kept current at the end of every job.
-Last update: 2026-12-18 — part 3b fixes (OpenCode, Qwen4-35B-A3B-UD-IQ4_XS).
+Last update: 2026-12-18 — part 3c underway (OpenCode, Qwen 3.8 27B).
 
 ## Done
 
@@ -21,6 +21,17 @@ Last update: 2026-12-18 — part 3b fixes (OpenCode, Qwen4-35B-A3B-UD-IQ4_XS).
 Notes: step 4 (the local-AI handoff test) is no longer a separate step — the
 rebuild itself is done by OpenCode with local models, so it is the test.
 `_incoming/` is removed once part 3c no longer needs it.
+
+## In progress
+
+- **Part 3c** (2026-12-18) — the shared system material moves out of
+  `cine-ia-doctorado` into this repo. Done so far: the general card rules
+  (`rules/cards.md`, from the thesis's `SYSTEM/FICHAS.md`), the full template's
+  card templates (`templates/full/`, from the thesis's `Plantillas/`), the
+  manuscript check (`tools/verificar_manuscrito.py`) and `VOZ.md`
+  (`author/VOZ.md`). Still to do in 3c: the general workflow and the general
+  parts of the thesis's `AGENTS.md` into `rules/`, the rest of the full
+  template and the light template, and pointing the thesis repo at this folder.
 
 ## Next — the parts of step 3, each working on its own
 
