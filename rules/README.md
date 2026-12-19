@@ -17,8 +17,18 @@ What is here now:
 - `projects.md` — the two procedures for Chris: creating a new project, and
   adopting a base improvement in an existing project; plus the format of the
   rules record (part 3c-2a, 2026-12-19).
+- `workflow.md` — the day-to-day process: the loop with its two routes
+  (local AI on a branch, paid AIs through the orchestrator), what each step
+  is for, resuming after a break, error recovery, the one-time set-up per
+  computer, and the cards day-to-day; the thesis's own values at the end as
+  the example project (part 3c-2b, 2026-12-19, from the thesis's
+  `SYSTEM/WORKFLOW.md`).
+- `tasks.md` — the task-file rules: naming and numbering, the branch pattern
+  `local/<date>-T-<nnnn>`, the template's fields and who writes each one,
+  and the finish routine (part 3c-2b, 2026-12-19, from the thesis's
+  `Tareas/README.md` and `AGENTS.md`).
 
-Still to do in part 3c-2b: the general workflow (from the thesis's
-`SYSTEM/WORKFLOW.md`) and the task rules (the general parts of the thesis's
-`AGENTS.md`) into this folder. The thesis keeps its own rules and gets a
-rules record (decision 2026-12-19).
+Roles and permissions: for now they are covered by `core.md` (the fixed
+rules) and `workflow.md` (which work goes to which AI). A separate roles and
+permissions document can come later in part 3c if Chris wants one. The
+thesis keeps its own rules and gets a rules record (decision 2026-12-19).
