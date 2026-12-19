@@ -1,8 +1,8 @@
 # Status
 
 Where the rebuild stands. Short. Kept current at the end of every job.
-Last update: 2026-12-19 — part 3c underway; 3c-2b done on branch, awaiting
-review (OpenCode, Qwen 3.8 27B).
+Last update: 2026-12-19 — part 3c underway; 3c-2b done on branch (including
+Chris's six corrections), awaiting review (OpenCode, Qwen 3.8 27B).
 
 ## Done
 
@@ -42,8 +42,9 @@ rebuild itself is done by OpenCode with local models, so it is the test.
 
 - **Part 3c** (2026-12-18) — the shared system material moves out of
   `cine-ia-doctorado` into this repo. 3c-1, 3c-fixes and 3c-2a are done and
-  merged (above). **3c-2b** is done on branch
-  `local/2026-12-19-3c2b-workflow`, awaiting review: the general workflow
+   merged (above). **3c-2b** is done on branch
+   `local/2026-12-19-3c2b-workflow` (two commits: the files, then Chris's six
+   corrections), awaiting review: the general workflow
   `rules/workflow.md` (the loop with its two routes — the local AI and the
   paid AIs), the task rules `rules/tasks.md`, the base
   `templates/AGENTS.md`, the light template `templates/light/`, the updated
