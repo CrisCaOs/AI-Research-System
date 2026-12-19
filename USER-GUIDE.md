@@ -155,6 +155,25 @@ Every job is a task file in the project (`Tareas/`): what you want
 (Objetivo), the plan and your decision, what each AI found (signed).
 Results never land directly: you review and merge.
 
+### Working with OpenCode (local AI)
+
+- Start each job in a **new session**; give the whole task in one message.
+- **Is it working?** While it works, the send button turns into a square;
+  when it is done, it turns back into an arrow. The circle at the top right
+  is the memory meter, not an activity sign.
+- **If it stops without an answer:** export the session and send it to Claude
+  for a look. "length" in the export means an answer hit the size cap.
+- **Permission prompts:** everyday safe commands are allowed in
+  `opencode.json`; it asks only for unusual ones. Click **Deny** for any
+  command that mentions a path outside the project (for example `/` or
+  another repo). Never allowed: push, delete.
+- **Approving a stage:** use the exact words the task asks for.
+- **Models so far:** Qwen 3.8 27B is the careful writer (slower, thinks at
+  length); Qwen 4 35B-A3B is fast and good for small jobs.
+- **Reviewing its work on the Mac:** in Terminal, in the repo folder,
+  `git fetch agent`, then `git merge --no-commit --no-ff agent/local/<branch>`;
+  review in VS Code; commit and Sync. Its next job pulls the result.
+
 ## 7. A session
 
 Start: ❌ buttons

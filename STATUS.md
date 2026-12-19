@@ -1,7 +1,7 @@
 # Status
 
 Where the rebuild stands. Short. Kept current at the end of every job.
-Last update: 2026-12-18 — part 3c underway (OpenCode, Qwen 3.8 27B).
+Last update: 2026-12-19 — part 3c underway (OpenCode, Qwen 4 35B-A3B).
 
 ## Done
 
@@ -14,6 +14,11 @@ Last update: 2026-12-18 — part 3c underway (OpenCode, Qwen 3.8 27B).
   check happens in part 3g.
 - **Part 3b** (2026-12-18, merged by Chris) — the skeleton and core documents
   of this repo.
+- **Part 3c-1** (2026-12-18, merged) — the general card rules
+  (`rules/cards.md`, from the thesis's `SYSTEM/FICHAS.md`), the full template's
+  card templates (`templates/full/`, from the thesis's `Plantillas/`), the
+  manuscript check (`tools/verificar_manuscrito.py`) and `VOZ.md`
+  (`author/VOZ.md`).
 - **OpenCode set-up for this repo** (2026-12-18): research-agent has its own
   clone, read-only GitHub access, no web, cannot push; Chris fetches its
   branches with the remote named `agent`.
@@ -25,13 +30,15 @@ rebuild itself is done by OpenCode with local models, so it is the test.
 ## In progress
 
 - **Part 3c** (2026-12-18) — the shared system material moves out of
-  `cine-ia-doctorado` into this repo. Done so far: the general card rules
-  (`rules/cards.md`, from the thesis's `SYSTEM/FICHAS.md`), the full template's
-  card templates (`templates/full/`, from the thesis's `Plantillas/`), the
-  manuscript check (`tools/verificar_manuscrito.py`) and `VOZ.md`
-  (`author/VOZ.md`). Still to do in 3c: the general workflow and the general
-  parts of the thesis's `AGENTS.md` into `rules/`, the rest of the full
-  template and the light template, and pointing the thesis repo at this folder.
+  `cine-ia-doctorado` into this repo. 3c-1 is done and merged (above).
+  2026-12-19, on branch `local/2026-12-19-3c-fixes`: fixes to `rules/cards.md`
+  (the part 3d note, what cards are coloured by, the `1_Tesis` collection, the
+  translation line), new rules and a memory-budget section in `AGENTS.md`, an
+  OpenCode subsection in `USER-GUIDE.md`, and the decision entry
+  `docs/decisions/2026-12-18-local-model-limits.md`. Next: **3c-2** — the
+  general workflow and the task rules (the general parts of the thesis's
+  `AGENTS.md`) into `rules/`, the rest of the full template and the light
+  template, and pointing the thesis repo at this folder.
 
 ## Next — the parts of step 3, each working on its own
 
