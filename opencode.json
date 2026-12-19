@@ -7,15 +7,33 @@
     },
     "bash": {
       "*": "ask",
+      "ls*": "allow",
+      "cat *": "allow",
+      "head *": "allow",
+      "tail *": "allow",
+      "wc *": "allow",
+      "grep *": "allow",
+      "diff *": "allow",
+      "pwd": "allow",
+      "echo *": "allow",
+      "find . *": "allow",
+      "mkdir *": "allow",
+      "cp *": "allow",
       "git status*": "allow",
       "git diff*": "allow",
       "git log*": "allow",
+      "git show*": "allow",
+      "git branch*": "allow",
       "git switch*": "allow",
-      "git checkout -b*": "allow",
+      "git checkout*": "allow",
       "git add*": "allow",
       "git commit*": "allow",
+      "git pull*": "allow",
+      "git fetch*": "allow",
       "git push*": "deny",
-      "rm *": "deny"
+      "git -C * push*": "deny",
+      "rm *": "deny",
+      "rmdir *": "deny"
     }
   }
 }
