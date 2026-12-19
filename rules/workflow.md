@@ -196,11 +196,16 @@ appear on the other computer after you Sync.
 - **Route b:** `research-run cine <N>`; proposal branches
   `proposal/issue-N-claude` or `proposal/issue-N-openai`; labels `ai:claude`
   · `ai:openai`, `mode:review` · `mode:proposal`, `web:off` · `web:verify`.
-- **Part 3, login test** (one word; both should answer `hola`): Claude — on
-  the server, `sudo -iu claude-runner`, then `~/.local/bin/claude -p "answer
-  with the single word: hola" --disallowedTools "Bash,Read,Write,Edit"`.
-  OpenAI — `cd /home/ai-runner/projects/cine-ia-doctorado`, `bash
-  run_codex_test.sh`.
+- **Part 3, login test** (on the server; both should answer `hola`; if one
+  fails, Part 4):
+  ```
+  sudo -u claude-runner /usr/local/bin/caos-claude-stateless \
+    --workspace /srv/ai-workspaces/claude/cine-ia-doctorado \
+    -p "Responde solo: hola" --permission-mode plan
+
+  sudo -u ai-runner bash -c 'cd /srv/ai-workspaces/openai/cine-ia-doctorado && \
+    /home/ai-runner/.local/bin/codex exec --sandbox read-only "Responde solo: hola"'
+  ```
 - **Part 4, exact:** the real error is in the orchestrator state,
   `sqlite3 /var/lib/caos-ai-orchestrator/state.db` (`last_error` of the
   task). Claude session expired: `sudo -u claude-runner -i`,
