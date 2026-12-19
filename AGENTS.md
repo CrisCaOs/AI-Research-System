@@ -35,6 +35,19 @@ models) or a paid one (Claude, ChatGPT) — reads this first and follows it.
 - **Never delete files.**
 - **No web access unless Chris allows it for that task.**
 - **Keep `STATUS.md` current at the end of each job.**
+- **If a file you expect is missing, stop and ask Chris.** Never search or
+  copy outside the project.
+- **Sign every commit with the model name** as shown in OpenCode's model
+  picker, e.g. `Qwen 3.8 27B` or `Qwen 4 35B-A3B`.
+- **Only the exact approval words a task gives count as approval** (for
+  example "Stage 2 approved"); "ok" or "continue" do not.
+
+## Working within the memory budget
+
+A local session holds about 65,000 tokens in total (reading, thinking and
+writing together); each answer can be at most 16,384 tokens. Read only the
+files the job needs; one job per session. If the session has been compacted,
+re-read the source files before writing anything from them.
 
 ## Language
 

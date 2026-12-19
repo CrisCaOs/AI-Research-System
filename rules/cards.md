@@ -72,8 +72,10 @@ sources* section (sources the draft names for it, not yet checked) and a
 - *No source yet*: checked, nothing found yet. *Discarded*: the argument does
   not need it (keep the file; the record matters).
 
-> Part 3d adds a property recording **what backs an argument** — which verified
-> source cards support it.
+> Part 3d adds a property recording the **kind of backing** an argument has
+> (for example: a source; the author's own position or experience; method;
+> definition). It does not record which source cards support it; that is shown
+> by the backlinks.
 
 ## 4. Source cards
 
@@ -93,7 +95,8 @@ range) in the edition cited; the **PDF page**, to find it again; a **status**;
 a **provenance**; and **who made the card**.
 
 **Body:**
-- the quote type: the quote as a blockquote (`> …`), then a translation line
+- the quote type: the quote as a blockquote (`> …`), then a translation line,
+  if the project translates quotes (the thesis does)
 - all types: an *in my words* line (one or two lines)
 - a *relation* section: one line per argument card it bears on, with the link
 
@@ -213,7 +216,9 @@ written, reviewed, moved, added or dropped one by one.
 
 ## 10. Colours
 
-Cards are coloured by **provenance**. In Obsidian the graph colours them
+What cards are coloured by is a **project choice** (the thesis currently
+colours by **provenance**; part 3d may change this to what backs the argument,
+the status, or both). In Obsidian the graph colours them
 automatically (Graph view → Groups, one group per value); a community plugin
 can colour card names in the sidebar, links and backlinks the same way. Canvas
 cards keep the colour they are given — by hand, or set automatically when an AI
@@ -249,7 +254,7 @@ as follows; every project sets its own:
   highlights.
 - **§5 Maps** — `Mapas/`, e.g. `Mapas/Lo experimental.canvas`; the section
   order is `Manuscrito/ORDEN.md`.
-- **§6 Bibliography and citations** — the `Tesis` collection; key formula
+- **§6 Bibliography and citations** — the `1_Tesis` collection; key formula
   `auth.lower + year` (`a`/`b` for the same author and year); exported from the
   Mac only to `Bibliografia/tesis.bib`; PDFs in Dropbox `Library Books/`;
   Chicago author-date (to confirm with the principal tutor); in the text
