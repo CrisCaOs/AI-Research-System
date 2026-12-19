@@ -1,7 +1,7 @@
 # Status
 
 Where the rebuild stands. Short. Kept current at the end of every job.
-Last update: 2026-12-19 — part 3c underway (OpenCode, Qwen 4 35B-A3B).
+Last update: 2026-12-19 — part 3c underway (OpenCode, Qwen 3.8 27B).
 
 ## Done
 
@@ -14,6 +14,11 @@ Last update: 2026-12-19 — part 3c underway (OpenCode, Qwen 4 35B-A3B).
   check happens in part 3g.
 - **Part 3b** (2026-12-18, merged by Chris) — the skeleton and core documents
   of this repo.
+- **Part 3c-2a** (2026-12-19, on branch `local/2026-12-19-3c2a-rules-model`,
+  awaiting review) — how rules work between the system and its projects: the
+  decision `docs/decisions/2026-12-19-project-rules.md`, the fixed core
+  `rules/core.md`, the procedures `rules/projects.md`, the `rules/README.md`
+  list and the `AGENTS.md` reading order.
 - **Part 3c-1** (2026-12-18, merged) — the general card rules
   (`rules/cards.md`, from the thesis's `SYSTEM/FICHAS.md`), the full template's
   card templates (`templates/full/`, from the thesis's `Plantillas/`), the
@@ -35,10 +40,16 @@ rebuild itself is done by OpenCode with local models, so it is the test.
   (the part 3d note, what cards are coloured by, the `1_Tesis` collection, the
   translation line), new rules and a memory-budget section in `AGENTS.md`, an
   OpenCode subsection in `USER-GUIDE.md`, and the decision entry
-  `docs/decisions/2026-12-18-local-model-limits.md`. Next: **3c-2** — the
-  general workflow and the task rules (the general parts of the thesis's
-  `AGENTS.md`) into `rules/`, the rest of the full template and the light
-  template, and pointing the thesis repo at this folder.
+  `docs/decisions/2026-12-18-local-model-limits.md`. **3c-2a** is done on
+  branch `local/2026-12-19-3c2a-rules-model` (above, awaiting review). Next:
+  **3c-2b** — the general workflow and the task rules (the general parts of
+  the thesis's `AGENTS.md`) into `rules/`, the rest of the full template and
+  the light template, and pointing the thesis repo at this folder.
+
+## Active projects
+
+- `cine-ia-doctorado` (the thesis) — started before the base rules existed;
+  it keeps its existing rules and its rules record is still to be written.
 
 ## Next — the parts of step 3, each working on its own
 

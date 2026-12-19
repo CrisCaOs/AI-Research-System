@@ -7,11 +7,13 @@ models) or a paid one (Claude, ChatGPT) — reads this first and follows it.
 
 1. **USER-GUIDE.md** — what the system is for and how Chris uses it. If a
    change makes this guide harder to follow, the change is wrong.
-2. **STATUS.md** — where the rebuild stands.
-3. **MAP.md** — what is where in this repo.
-4. **docs/decisions/** — why things are the way they are
+2. **rules/core.md** — the fixed core: the rules that hold in every project,
+   including this one.
+3. **STATUS.md** — where the rebuild stands.
+4. **MAP.md** — what is where in this repo.
+5. **docs/decisions/** — why things are the way they are
    (`REBUILD-2026-12.md` and the decision log that follows it).
-5. When working in a project repo: that project's **CONTEXT.md** and its own
+6. When working in a project repo: that project's **CONTEXT.md** and its own
    **AGENTS.md**.
 
 ## Rules that never change
