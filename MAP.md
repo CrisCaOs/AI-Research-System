@@ -9,8 +9,8 @@ Marks: ✅ works today · 🟡 partly · ❌ not built yet
 |---|---|---|
 | `USER-GUIDE.md` | how Chris uses the system; the test for every decision | ✅ |
 | `README.md` · `STATUS.md` · `AGENTS.md` · `MAP.md` | the core documents (part 3b) | ✅ |
-| `rules/` | the system rules: cards, tasks, roles, permissions | 🟡 part 3c (cards ✅) |
-| `templates/` | the project templates: full (big projects), light (small ones) | 🟡 part 3c (full card templates ✅) |
+| `rules/` | the system rules: cards, workflow, tasks, the fixed core, project procedures | 🟡 part 3c (cards ✅, workflow ✅, tasks ✅) |
+| `templates/` | the project templates: full (big projects), light (small ones), base AGENTS | 🟡 part 3c (full card templates ✅, light ✅, base AGENTS ✅) |
 | `tools/` | the scripts: manuscript check (3c), Zotero highlight import (step 5) | 🟡 (manuscript check ✅) |
 | `orchestrator/` | GitHub issue → paid AI → branch; the reference service | ❌ part 3f |
 | `author/` | `VOZ.md` — Chris's author profile | ✅ part 3c |
