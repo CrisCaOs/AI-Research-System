@@ -44,7 +44,8 @@ rebuild itself is done by OpenCode with local models, so it is the test.
   branch `local/2026-12-19-3c2a-rules-model` (above, awaiting review). Next:
   **3c-2b** — the general workflow and the task rules (the general parts of
   the thesis's `AGENTS.md`) into `rules/`, the rest of the full template and
-  the light template, and pointing the thesis repo at this folder.
+  the light template. The thesis keeps its own rules and gets a rules record
+  (decision 2026-12-19).
 
 ## Active projects
 
@@ -55,7 +56,7 @@ rebuild itself is done by OpenCode with local models, so it is the test.
 
 | Part | What |
 |---|---|
-| **3c** | The system rules move out of `cine-ia-doctorado` into this repo: the general card rules (`SYSTEM/FICHAS.md`), the general workflow (`SYSTEM/WORKFLOW.md`), the templates (`Plantillas/`), the manuscript check (`verificar_manuscrito.py`), the general parts of its `AGENTS.md`, and `VOZ.md` (Chris's author profile). The thesis repo is then changed to point to them. |
+| **3c** | The system rules move out of `cine-ia-doctorado` into this repo: the general card rules (`SYSTEM/FICHAS.md`), the general workflow (`SYSTEM/WORKFLOW.md`), the templates (`Plantillas/`), the manuscript check (`verificar_manuscrito.py`), the general parts of its `AGENTS.md`, and `VOZ.md` (Chris's author profile). The thesis keeps its own rules and gets a rules record (decision 2026-12-19). |
 | **3d** | The shared Obsidian settings (colour groups, a style that colours an open card), the new card property for what backs an argument, the VS Code buttons. |
 | **3e** | The new server repo `caos-server`: the server tools and documents. |
 | **3f** | The orchestrator code moves into this repo, the server is pointed at it, its tests must pass, the old orchestrator repo is archived. |

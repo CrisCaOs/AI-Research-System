@@ -20,5 +20,5 @@ What is here now:
 
 Still to do in part 3c-2b: the general workflow (from the thesis's
 `SYSTEM/WORKFLOW.md`) and the task rules (the general parts of the thesis's
-`AGENTS.md`) into this folder; then the thesis repo is changed to point here
-instead.
+`AGENTS.md`) into this folder. The thesis keeps its own rules and gets a
+rules record (decision 2026-12-19).
