@@ -15,10 +15,12 @@ that project's `CONTEXT.md`.
 Which kind of job goes where:
 
 - **Local AI (OpenCode)** — the routine, well-defined work: making cards,
-  mechanical edits, bookkeeping, running the checks. It works on your
-  computer, inside the project.
+  mechanical edits, bookkeeping, running the checks. It runs on the server,
+  as its own limited user, in its own copy (clone) of the project. You reach
+  it in the browser, through a private tunnel.
 - **Paid AI (Claude or ChatGPT, through the orchestrator)** — the hard work:
-  critique, argument, prose. It works on the server, in a separate copy.
+  critique, argument, prose. It works on the server too, in a separate locked
+  copy.
 
 The label scheme below belongs to the paid-AI route only.
 
@@ -26,13 +28,16 @@ The label scheme below belongs to the paid-AI route only.
 
 1. **Save the latest work to GitHub** (Commit + Sync). Skip if there is
    nothing to commit.
-2. **Open a new session in the project** and give it the whole task in one
-   message. One task per session.
-3. **The AI works on a local branch and commits there.** It never pushes.
+2. **In the browser, in the project's OpenCode, open a new session** and give
+   it the whole task in one message. One task per session.
+3. **The AI works in its own clone, on a branch of it, and commits there.**
+   It never pushes.
 4. Chris: in the project folder,
    `git fetch agent` + `git merge --no-commit --no-ff agent/<branch>`.
 5. **Review it in VS Code**: red and green, file by file. Keep it, fix it
-   (on the same branch, before you commit), or drop it.
+   (on the same branch, before you commit), or drop it. To drop one file:
+   right-click → *Unstage Changes* → right-click → *Discard Changes*. To drop
+   everything: `git merge --abort`.
 6. **Commit and Sync.**
 
 ### Route b — the paid AIs (orchestrator)
@@ -45,12 +50,10 @@ The label scheme below belongs to the paid-AI route only.
    |---|---|---|
    | `ai:` | which AI does the work | `ai:claude`, `ai:openai` |
    | `mode:` | what it does | `mode:review` (reads and answers, no branch) · `mode:proposal` (works and proposes a branch) |
-   | `web:` | may it use the internet | `web:off` (the default) · `web:verify` (only to verify what it already knows) |
-
-   (Never `delivery:files` in a research repo — that is the orchestrator's
-   other job, making files for you.)
-3. **On the server:** `ssh` in and run `research-run <alias> <N>` (N = the
-   issue number). Wait for `review completed successfully`.
+    | `web:` | may it use the internet | `web:off` (the default) · `web:verify` (it may check sources online) |
+3. **On the server:** `ssh` in, go to the project's server folder, and run
+   `research-run <alias> <N>` (N = the issue number). Wait for `review
+   completed successfully`.
    - `mode:review`: the answer comes back as a comment on the issue. Read it;
      there is nothing to merge.
    - `mode:proposal`: the AI's work comes back as a branch on the server
@@ -79,23 +82,29 @@ is the same as before, word for word.
   one message, so it does not half-remember the rest.
 - **Why there is no update step (route b).** `research-run` pulls the latest
   from GitHub first. You sync, and that is the update.
-- **Why the AIs cannot touch the project.** The local AI works in the project
-  but only on a branch. The paid AIs work in a separate copy (the server's
-  locked copy) and can see nothing but that. The result waits as a branch.
+- **Why the AIs cannot touch the project.** Both AIs work on the server, in
+  their own copies — the local AI in its own clone, the paid AIs in the
+  locked copy — and each only on a branch of that copy. The result waits as
+  a branch until you bring it over and accept it.
 - **Why `--no-commit`.** It puts the AI's work inside your own folders so you
   can read it in VS Code, without accepting it yet.
-- **Terminal, not the VS Code terminal.** The VS Code terminal shows the
-  state of the current window; the real terminal shows the state of the real
-  folder.
+- **Terminal or VS Code terminal — the same thing.** The VS Code terminal
+  just opens already inside the project folder (no `cd` needed), so use
+  whichever you like.
 
 ## Part 3 — after a break (a day, a week, a month)
 
-1. **(Route b)** Turn the server on and make sure Tailscale is up.
-2. **Sync** in VS Code (Commit + Sync).
-3. **Read `CONTEXT.md`** — or open a new session and ask an AI to read it and
+1. **Turn the server on, in research mode** (both routes: the local models
+   only answer in research mode), and make sure Tailscale is up.
+2. **(Route a)** Open the tunnel in a terminal tab (it prints nothing; leave
+   it open), then open OpenCode in the browser. The exact lines are in the
+   project's settings.
+3. **Sync** in VS Code (Commit + Sync) — it picks up work done on the other
+   computer.
+4. **Read `CONTEXT.md`** — or open a new session and ask an AI to read it and
    tell you where things stand.
-4. **(Route b)** Check the paid AIs are still logged in on the server; a
-   one-word test on each. If one fails, Part 4.
+5. **(Route b)** Check the paid AIs are still logged in on the server; a
+   one-word test on each (in the project's settings). If one fails, Part 4.
 
 **The two-computers rule.** Work on one computer at a time. At the start and
 at the end of a session, Commit + Sync, so the other computer starts clean.
@@ -103,8 +112,9 @@ at the end of a session, Commit + Sync, so the other computer starts clean.
 ## Part 4 — when something goes wrong
 
 - **"review failed; task remains retryable" (route b).** Read the real reason
-  in the orchestrator's state before running it again — do not just retry.
-  (The exact query is in the project's settings.)
+  in the orchestrator's state before running it again — do not just retry:
+  each run rebuilds the AI's work folder. (The exact query is in the
+  project's settings.)
 - **A paid-AI session expired (route b).** Log in again on the server.
   (The procedure is in the project's settings.)
 - **The server is not reachable.** Check the server is on and Tailscale is
@@ -148,16 +158,16 @@ part is just the routine around them.
   naming scheme, insert the project's template, fill it in. A source card:
   open the PDF from Zotero, copy the quote exactly, and write the printed
   page and the PDF page. A card you check yourself may go straight to
-  `verificado`. Link the argument card in its *Relación*.
+  *verified*. Link the argument card in its relation section.
   One AI per card-production task — two AIs making cards in the same folder
   give them the same names.
-- **D — verify the AI's cards.** They arrive as `por-verificar`. For each:
-  the PDF at the stated `pagina_pdf`, the quote exact, the quote says what
-  the card says in context, the printed page. Then `verificado` (and the
-  printed page) or `rechazado`.
-- **E — update an argument's claim.** Open the argument card, look at the
-  backlinks, and set its `estado` from the verified source cards that reach
-  it: `sostenido`, `parcial`, `contradicho`, `sin-fuente`, `descartado`.
+- **D — verify the AI's cards.** They arrive as *to verify*. For each: the
+  PDF at the stated PDF-page field, the quote exact, the quote says what the
+  card says in context, the printed page. Then *verified* (and the printed
+  page) or *rejected*.
+- **E — update an argument's status.** Open the argument card, look at the
+  backlinks, and set its status from the verified source cards that reach it
+  (supported, partly supported, contradicted, no source yet, or discarded).
 - **F — the maps (projects with maps).** One canvas per chapter or section.
   Drag the argument cards in order, the source cards beside their arguments,
   a text card for a gap to fill. Save the map in the project and commit it
@@ -171,15 +181,32 @@ appear on the other computer after you Sync.
 - Repo `cine-ia-doctorado`. Tailscale server `100.69.235.22`; orchestrator
   alias `cine`; server folder `/srv/projects/cine-ia-doctorado`;
   `git remote server` = `ssh://caos@100.69.235.22/srv/projects/cine-ia-doctorado`;
-  `ssh caos@100.69.235.22`.
+  `git remote agent` = `ssh://caos@100.69.235.22/home/research-agent/cine-ia-doctorado`
+  (research-agent's clone — `git fetch agent`); `ssh caos@100.69.235.22`.
+- **Server mode:** the 4090 does one thing at a time. Research mode (local
+  models on, ComfyUI off): `sudo comfy-switch models`; back to filmmaking:
+  `sudo comfy-switch official`; what is running now: `sudo comfy-switch
+  status`. The mode you switch to is the one the server boots in.
+- **Route a:** OpenCode runs on the server as user `research-agent` (its
+  clone: `/home/research-agent/cine-ia-doctorado`), as the service
+  `opencode-web`. From the Mac: a tunnel tab
+  `ssh -N -L 4096:127.0.0.1:4096 caos-ubuntu-remote` (prints nothing; leave
+  it open), then the browser `http://localhost:4096`, user `opencode`,
+  password from the password manager.
 - **Route b:** `research-run cine <N>`; proposal branches
   `proposal/issue-N-claude` or `proposal/issue-N-openai`; labels `ai:claude`
   · `ai:openai`, `mode:review` · `mode:proposal`, `web:off` · `web:verify`.
+- **Part 3, login test** (one word; both should answer `hola`): Claude — on
+  the server, `sudo -iu claude-runner`, then `~/.local/bin/claude -p "answer
+  with the single word: hola" --disallowedTools "Bash,Read,Write,Edit"`.
+  OpenAI — `cd /home/ai-runner/projects/cine-ia-doctorado`, `bash
+  run_codex_test.sh`.
 - **Part 4, exact:** the real error is in the orchestrator state,
   `sqlite3 /var/lib/caos-ai-orchestrator/state.db` (`last_error` of the
   task). Claude session expired: `sudo -u claude-runner -i`,
-  `~/.local/bin/claude`, then `/login`. The one-word login test for each AI
-  is in the thesis's own `SYSTEM/WORKFLOW.md`.
+  `~/.local/bin/claude`, `/login` (open the link in the browser, paste the
+  code back, `/exit`, then `exit`); copy the link whole — if it looks broken,
+  paste it into a blank file and remove the spaces and line breaks.
 - **Folders:** `Fichas/` (source cards `F-<citekey>-<nn>`), `Argumentos/`
   (`A-<nnnn>`), templates in `Plantillas/`, history in `Historial/`,
   manuscript in `Manuscrito/` (one file per section, `ORDEN.md`, paragraph
@@ -188,10 +215,14 @@ appear on the other computer after you Sync.
   `Manuscrito/`):** on the server,
   `python3 SYSTEM/tools/verificar_manuscrito.py main proposal/issue-N-<ai>` —
   it must print `OK: same … words, in the same order.`
-- **Card rules:** `SYSTEM/FICHAS.md`. Graph colour by `procedencia`:
-  `manuscrito` blue, `fuente` yellow, `apertura` green.
+- **Card rules:** `SYSTEM/FICHAS.md`. Part 6 names in the thesis: source-card
+  status `por-verificar · verificado · rechazado`; printed page `pagina`,
+  PDF page `pagina_pdf`; relation section `## Relación`; argument status
+  `estado`: `sostenido · parcial · contradicho · sin-fuente · descartado`.
+  Graph colour by `procedencia`: `manuscrito` blue, `fuente` yellow,
+  `apertura` green.
 - **Zotero:** base directory `Dropbox/Library Books`; citation keys
-  `auth.lower + year`; the `Tesis` collection exports to
+  `auth.lower + year`; the `1_Tesis` collection exports to
   `Bibliografia/tesis.bib`, on the Mac only.
 - **One-off tasks** 6B0, 6B1 and 6B, and the paid-AI limit that Claude
   cannot delete or rename in proposal mode, stay in the thesis's own
