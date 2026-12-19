@@ -172,7 +172,9 @@ Results never land directly: you review and merge.
   length); Qwen 4 35B-A3B is fast and good for small jobs.
 - **Reviewing its work on the Mac:** in Terminal, in the repo folder,
   `git fetch agent`, then `git merge --no-commit --no-ff agent/local/<branch>`;
-  review in VS Code; commit and Sync. Its next job pulls the result.
+  review in VS Code; anything found in review is fixed on the same branch
+  before merging — never merge with known leftovers; commit and Sync. Its next
+  job pulls the result.
 
 ## 7. A session
 
@@ -196,7 +198,8 @@ uses a light template: no manuscript machinery, same cards and same rules. ❌
 
 ## 9. Where to look
 
-- Where the system stands: `STATUS.md` (system repo) ❌
+- Where the system stands: `STATUS.md` in the system repo ✅
 - Where a project stands: its `CONTEXT.md`
-- What is where: `MAP.md` / inventory ❌
-- Why things are the way they are: decision log ❌
+- What is where: `MAP.md` and `docs/INVENTORY.md` in the system repo ✅
+- Why things are the way they are: the decision log, `docs/decisions/` in the
+  system repo ✅
