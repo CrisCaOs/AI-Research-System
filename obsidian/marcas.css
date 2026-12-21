@@ -1,0 +1,7 @@
+/* Marcas de las fichas de argumento. Copy into .obsidian/snippets/ and turn on in Settings > Appearance > CSS snippets. */
+a.tag[href="#sin-respaldo"], .cm-hashtag.cm-tag-sin-respaldo { background-color: #e5484d; color: #ffffff; }
+a.tag[href="#por-verificar"], .cm-hashtag.cm-tag-por-verificar { background-color: #f5c400; color: #1a1a1a; }
+a.tag[href="#verificado"], .cm-hashtag.cm-tag-verificado { background-color: #30a46c; color: #ffffff; }
+a.tag[href="#contradicho"], .cm-hashtag.cm-tag-contradicho { background-color: #8e4ec6; color: #ffffff; }
+a.tag[href="#propia"], .cm-hashtag.cm-tag-propia { background-color: #0090ff; color: #ffffff; }
+a.tag[href="#descartado"], .cm-hashtag.cm-tag-descartado { background-color: #8b8d98; color: #ffffff; }

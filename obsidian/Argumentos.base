@@ -1,0 +1,40 @@
+filters:
+  and:
+    - file.inFolder("Argumentos")
+    - tipo == "argumento"
+views:
+  - type: table
+    name: Por verificar
+    filters:
+      and:
+        - file.hasTag("por-verificar")
+    order:
+      - file.name
+      - procedencia
+      - respaldo
+      - estado
+  - type: table
+    name: Sin respaldo
+    filters:
+      and:
+        - file.hasTag("sin-respaldo")
+    order:
+      - file.name
+      - procedencia
+      - estado
+  - type: table
+    name: Contradicho
+    filters:
+      and:
+        - file.hasTag("contradicho")
+    order:
+      - file.name
+      - respaldo
+      - estado
+  - type: table
+    name: Todas
+    order:
+      - file.name
+      - procedencia
+      - respaldo
+      - estado
